@@ -1,11 +1,31 @@
+![AJO Journey Failure Simulator](assets/banner.svg)
+
 # AJO Journey Failure Simulator
+
+[![CI](https://github.com/prathistgowda/ajo-journey-failure-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/prathistgowda/ajo-journey-failure-simulator/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open-0ea5e9?style=flat-square)](https://prathistgowda.github.io/ajo-journey-failure-simulator/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
+[![JavaScript](https://img.shields.io/badge/JavaScript-No%20dependencies-f7df1e?style=flat-square&logo=javascript&logoColor=111827)](package.json)
+[![Synthetic](https://img.shields.io/badge/Data-Synthetic%20only-a78bfa?style=flat-square)](#limitations--boundaries)
+
+| Live demo | Repository | Tests | Docs |
+|---|---|---|---|
+| [Open simulator](https://prathistgowda.github.io/ajo-journey-failure-simulator/) | [GitHub](https://github.com/prathistgowda/ajo-journey-failure-simulator) | 6 tests · `npm test` | [Architecture](docs/architecture.md) · [Scenarios](docs/scenarios.md) · [Learning notes](docs/learning-notes.md) |
+
+## What it proves
+
+- AJO publish/hold evidence beyond Simulation, Test mode, and Dry run
+- Consent as live state during waits, branches, retries, and channel switches
+- Custom-action timeout-after-accept, idempotency, fallback, and unknown outcomes
+- Re-entrance, duplicate events, capping, endpoint saturation, ugly-data rendering
+- CJA reconciliation identifiers and observability gaps
+
+> Synthetic educational model only. No Adobe org, client code, customer data, fake metrics, or claimed production execution.
 
 > Your journey passed testing. Production will still break it — unless identity, timing, consent, retries, volume, fallback, and observability are proven as a composition.
 
 An interactive, synthetic simulator for Adobe Journey Optimizer (AJO) production-readiness thinking. It models how individually reasonable journey conditions combine into customer-impacting failures: identity changing during a wait, consent revoked after entry, duplicate events re-entering, custom actions timing out after acceptance, frequency caps consumed by other journeys, downstream capacity collapse, missing personalization, and decisions that cannot be reconstructed from reporting.
 
-**Live demo:** add the GitHub Pages URL after publishing.  
-**Companion article:** [Your AJO Journey Passed Testing. Production Will Still Break It.](https://medium.com/@prathist/your-ajo-journey-passed-testing-production-will-still-break-it-34b1eb027b0a)
 
 ## Why this exists
 
@@ -66,7 +86,7 @@ The engine is intentionally deterministic: the same configuration always produce
 
 See [docs/architecture.md](docs/architecture.md) and [docs/scenarios.md](docs/scenarios.md).
 
-## What this proves
+## Production-readiness coverage
 
 - AJO production-readiness design beyond canvas validation
 - Identity namespace and merge-timing awareness
@@ -79,19 +99,33 @@ See [docs/architecture.md](docs/architecture.md) and [docs/scenarios.md](docs/sc
 - Observability and CJA reconciliation identifiers
 - Evidence-based publish/hold decisions
 
-## Boundaries
+## Limitations / boundaries
 
 This is an educational synthetic model. It does **not** connect to Adobe Experience Platform, does not use customer or client data, and does not reproduce Adobe's internal execution semantics. Guardrails, retry behavior, validation methods, and journey properties should always be verified against current Adobe Experience League documentation for the org and product version in use.
 
 ## Roadmap
 
-- [ ] Identity Graph Breakpoint Simulator
-- [ ] XDM Ingestion Contract Validator
+- [x] Identity Graph Breakpoint Simulator
+- [x] XDM Ingestion Contract Validator
 - [ ] Consent Propagation & Suppression Proof Engine
 - [ ] CJA Fallout Reconciliation
 - [ ] SFMC-to-AJO Migration Analyzer
 - [ ] Import/export scenario packs
-- [ ] Screenshot and architecture diagram for the repository landing page
+- [x] Repository banner and architecture documentation
+
+## Interview talking points
+
+- Simulation, Test mode, and Dry run answer different questions; none alone proves production readiness.
+- The dangerous case is composition: identity shift + consent change + duplicate re-entry + timeout retry.
+- Custom actions need an explicit contract: idempotency key, timeout classification, retry policy, fallback, and unknown-outcome handling.
+- Frequency caps and suppression must be evaluated as close to send as the design allows, not only at entry.
+- Evidence should reconcile journey entry, sends, suppression, downstream attempts, and CJA outcomes.
+
+## Companion projects
+
+- [Identity Graph Breakpoint Simulator](https://github.com/prathistgowda/identity-graph-breakpoint-simulator) · [Live demo](https://prathistgowda.github.io/identity-graph-breakpoint-simulator/)
+- [XDM Ingestion Contract Validator](https://github.com/prathistgowda/xdm-ingestion-contract-validator) · [Live demo](https://prathistgowda.github.io/xdm-ingestion-contract-validator/)
+- [Portfolio](https://github.com/prathistgowda/prathistgowda.github.io) · [Live site](https://prathistgowda.github.io/)
 
 ## Author
 
