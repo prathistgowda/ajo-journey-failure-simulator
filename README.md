@@ -13,6 +13,8 @@
 |---|---|---|---|
 | [Open simulator](https://prathistgowda.github.io/ajo-journey-failure-simulator/) | [GitHub](https://github.com/prathistgowda/ajo-journey-failure-simulator) | 6 tests · `npm test` | [Architecture](docs/architecture.md) · [Scenarios](docs/scenarios.md) · [Learning notes](docs/learning-notes.md) |
 
+![AJO Journey Failure Simulator social preview](assets/social-preview.jpg)
+
 ## What it proves
 
 - AJO publish/hold evidence beyond Simulation, Test mode, and Dry run
