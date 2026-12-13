@@ -132,6 +132,7 @@ This is an educational synthetic model. It does **not** connect to Adobe Experie
 
 - [Identity Graph Breakpoint Simulator](https://github.com/prathistgowda/identity-graph-breakpoint-simulator) · [Live demo](https://prathistgowda.github.io/identity-graph-breakpoint-simulator/)
 - [XDM Ingestion Contract Validator](https://github.com/prathistgowda/xdm-ingestion-contract-validator) · [Live demo](https://prathistgowda.github.io/xdm-ingestion-contract-validator/)
+- [Consent Propagation & Suppression Proof Engine](https://github.com/prathistgowda/consent-propagation-suppression-proof-engine) · [Live demo](https://prathistgowda.github.io/consent-propagation-suppression-proof-engine/)
 - [Portfolio](https://github.com/prathistgowda/prathistgowda.github.io) · [Live site](https://prathistgowda.github.io/)
 - [Project board](https://github.com/users/prathistgowda/projects/1) — flagship status + roadmap
 
