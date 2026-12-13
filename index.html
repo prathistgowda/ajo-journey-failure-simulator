@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AJO Journey Failure Simulator</title>
+  <meta name="description" content="Interactive synthetic simulator for Adobe Journey Optimizer production failure modes: identity, consent, re-entrance, retries, capping, volume, content, and observability." />
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Adobe Journey Optimizer · Production readiness</p>
+      <h1>AJO Journey Failure Simulator</h1>
+      <p class="lede">Your journey passed testing. Production will still break it — unless identity, timing, consent, retries, volume, fallback, and observability are proven as a composition.</p>
+      <p class="note">Synthetic educational model. No Adobe org, customer data, or client code is used.</p>
+    </div>
+    <section class="score-card" aria-live="polite">
+      <span>Readiness score</span>
+      <strong id="score">—</strong>
+      <p id="verdict">Run a scenario</p>
+      <div class="score-bar"><i id="scoreBar"></i></div>
+    </section>
+  </header>
+
+  <main>
+    <section class="panel presets">
+      <div class="panel-head">
+        <h2>1 · Choose a scenario</h2>
+        <p id="presetDescription"></p>
+      </div>
+      <div id="presetButtons" class="preset-grid"></div>
+    </section>
+
+    <section class="layout">
+      <form id="controls" class="panel controls">
+        <h2>2 · Inject production conditions</h2>
+
+        <fieldset>
+          <legend>Identity & timing</legend>
+          <label><input type="checkbox" name="identityShiftDuringWait" /> Identity becomes known during wait</label>
+          <label><input type="checkbox" name="staleProfileAtDecision" /> Profile is stale at decision</label>
+          <label><input type="checkbox" name="duplicateEvent" /> Duplicate event arrives</label>
+          <label><input type="checkbox" name="reentryAllowed" /> Re-entrance allowed</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Consent & fatigue</legend>
+          <label><input type="checkbox" name="consentRevokedDuringWait" /> Consent revoked during wait</label>
+          <label><input type="checkbox" name="preSendConsentGate" /> Pre-send consent gate</label>
+          <label><input type="checkbox" name="cappedAtSend" /> Frequency cap reached at send</label>
+          <label><input type="checkbox" name="capCheckedAtPreSend" /> Cap checked immediately before send</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Custom action contract</legend>
+          <label class="select-label">Downstream outcome
+            <select name="customActionOutcome">
+              <option value="success">Success</option>
+              <option value="timeout-after-accept">Timeout after acceptance</option>
+              <option value="server-error">Server error</option>
+              <option value="auth-error">Authentication error</option>
+            </select>
+          </label>
+          <label><input type="checkbox" name="idempotencyKey" /> Stable idempotency key</label>
+          <label><input type="checkbox" name="fallbackPath" /> Designed fallback path</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Content, scale & proof</legend>
+          <label><input type="checkbox" name="missingPersonalization" /> Missing personalization</label>
+          <label><input type="checkbox" name="fallbackContent" /> Fallback content</label>
+          <label><input type="checkbox" name="observabilityIds" /> Observability identifiers emitted</label>
+          <label class="number-label">Audience volume <input type="number" name="volume" min="1" step="1000" /></label>
+          <label class="number-label">Endpoint capacity / min <input type="number" name="endpointCapacityPerMinute" min="1" step="50" /></label>
+          <label class="number-label">Journey window (minutes) <input type="number" name="journeyWindowMinutes" min="1" step="5" /></label>
+        </fieldset>
+
+        <div class="actions">
+          <button type="button" id="copyReport">Copy evidence report</button>
+          <button type="button" id="downloadJson" class="secondary">Download JSON</button>
+        </div>
+        <p id="copyStatus" class="copy-status" role="status"></p>
+      </form>
+
+      <section class="results">
+        <section class="panel">
+          <h2>Journey composition</h2>
+          <div id="journey" class="journey" aria-label="Journey nodes"></div>
+          <div id="metrics" class="metrics"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Findings</h2>
+          <div id="findings"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Timeline</h2>
+          <ol id="timeline" class="timeline"></ol>
+        </section>
+
+        <section class="panel">
+          <h2>Evidence table</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Method</th><th>Proves</th><th>Does not prove</th><th>Status</th></tr></thead>
+              <tbody id="evidence"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built as a synthetic portfolio project for AEP/AJO/CJA production-readiness thinking. Passing Simulation, Test mode, and Dry run is a floor, not a ceiling.</p>
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
