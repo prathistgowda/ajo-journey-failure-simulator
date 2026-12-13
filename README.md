@@ -15,6 +15,10 @@
 
 ![AJO Journey Failure Simulator social preview](assets/social-preview.jpg)
 
+## Demo
+
+![AJO Journey Failure Simulator animated demo: problem, engine checks, verdict and evidence](assets/demo.gif)
+
 ## What it proves
 
 - AJO publish/hold evidence beyond Simulation, Test mode, and Dry run
