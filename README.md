@@ -156,3 +156,9 @@ MIT. Synthetic examples only; no client code or customer data.
 - **Hold / rollback trigger:** Any duplicate send, suppression miss, or missing observability identifier. Rollback stays the previous journey version, not a hot-fix in production.
 
 Synthetic, deterministic proof only — verify product behaviour against current Adobe Experience League documentation and sandbox evidence before applying to a live org.
+
+## Resume skill mapping
+
+AJO event/audience-qualification journeys, decision splits, deduplication, fatigue/suppression, custom actions, Test Mode/Dry Run validation, and CJA waterfall reconciliation — the resume's overlapping-entry and launch-defect prevention work, modelled synthetically.
+
+No client name or client data is published here; examples are synthetic and labelled.
