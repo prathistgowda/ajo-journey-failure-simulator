@@ -2,7 +2,7 @@
 
 # AJO Journey Failure Simulator
 
-**Project context:** Bank project · Started Aug 2024. Patterns from that project work, rebuilt here as a synthetic system — the simulator itself was not used in the project; no client data/official endorsement.
+**Project context:** Financial-services journey work · Aug 2024–Nov 2026. Patterns from that project work, rebuilt here as a synthetic system — the simulator itself was not used in the project; no client data/official endorsement.
 
 [![CI](https://github.com/prathistgowda/ajo-journey-failure-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/prathistgowda/ajo-journey-failure-simulator/actions/workflows/ci.yml)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Open-0ea5e9?style=flat-square)](https://prathistgowda.github.io/ajo-journey-failure-simulator/)
@@ -146,3 +146,13 @@ This is an educational synthetic model. It does **not** connect to Adobe Experie
 ## License
 
 MIT. Synthetic examples only; no client code or customer data.
+
+
+## Expert decision brief
+
+- **Decision:** Publish or hold — never publish on a green canvas alone.
+- **Failure seam:** Consent revokes during a wait while a custom action times out after accept and a duplicate re-enters: three correct nodes, one wrong send.
+- **Proof to demand:** Idempotency key on every custom-action call; pre-send consent re-check after waits/retries; journey-step + message-feedback + suppression counts reconciled in CJA; volume/capacity evidence beyond Test mode.
+- **Hold / rollback trigger:** Any duplicate send, suppression miss, or missing observability identifier. Rollback stays the previous journey version, not a hot-fix in production.
+
+Synthetic, deterministic proof only — verify product behaviour against current Adobe Experience League documentation and sandbox evidence before applying to a live org.
